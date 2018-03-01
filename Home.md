@@ -19,5 +19,6 @@ Here is a recommended reading order of the wiki pages:
 * [[Imports|Imports]]
 * [[The Build File|The Build File]]
 * [[Using the Compiler|Using the Compiler]]
+* [[Integrating With C#|Integrating With C#]]
 
 If you have any questions, the best place to ask me is on Discord (@mystborn#0264) where I'm almost always online. Alternatively, you can email, but I don't check it as often as I should: ckramer017@gmail.com.
