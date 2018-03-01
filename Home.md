@@ -20,4 +20,4 @@ Here is a recommended reading order of the wiki pages:
 * [[The Build File|The Build File]]
 * [[Using the Compiler|Using the Compiler]]
 
-If you have any questions, the best place to ask me is on Discord (@mystborn#0264) where I'm almost always online. Alternatively, you can email, but I don't check it as often as I should: ckrame017@gmail.com.
+If you have any questions, the best place to ask me is on Discord (@mystborn#0264) where I'm almost always online. Alternatively, you can email, but I don't check it as often as I should: ckramer017@gmail.com.
