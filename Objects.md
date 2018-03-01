@@ -42,3 +42,7 @@ with(inst) {
     name = "Bob"; //Write
 }
 ```
+
+## Scope
+
+The variable returned from instance_create is not the actual instance. Instead, it is an id used to access the object. When the current scope ends, the id will be made available for garbage collection, but the actual instance will live on in memory. Make sure you call instance_destroy on unneeded instances, or else you will suffer from a memory leak.

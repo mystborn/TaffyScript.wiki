@@ -26,4 +26,7 @@ array2[0, 0] = "I'm in a 2-Dimensional array!";
 ```
 You can also create a 1D array in the following ways:
 * `var arr = array_create(5)`
-* `var arr = [0, 1, 2, 3];
+* `var arr = [0, 1, 2, 3];`
+
+## Bools
+There is no built-in value for true and false, but there are keywords for it. The keyword true is equal to 1 and the keyword false is equal to 0. However, any numeric value that is greater than .5 evaluates to true, and vice versa for false. This seems like a strange method, and that's because it is. This just happens to be the method Gamemaker uses to determine truthiness, and so that's what TaffyScript uses as well, in an effort to not break backwords-compatability.
