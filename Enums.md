@@ -10,11 +10,11 @@ enum HorizontalAlignment {
 If you wish to assign a value to the name you can do so, and each successive name will increment based on that value:
 ```cs
 enum State {
-    Walking = 5, // = 5
-    Running, // = 6
-    Crawling, // = 7
+    Walking = 5,  // = 5
+    Running,      // = 6
+    Crawling,     // = 7
     Laughing = 0, // = 0
-    Sleeping // = 1
+    Sleeping      // = 1
 }
 ```
 
@@ -26,3 +26,24 @@ var value = State.Walking;
 ```
 
 Typically when writing enums, I use PascalCase for both the name and values, but this is not mandatory.
+
+You can directly use enums defined in external .net libraries:
+```cs
+//In a c# project
+namespace CSharpExample
+{
+    public enum External 
+    {
+        First,
+        Second
+    }
+}
+
+//In a TS project
+using CSharpExample;
+
+script main {
+    show_debug_message(External.First);
+}
+```
+It will automatically convert the enum value into a proper TS type. This means you can't import functions that take an enum parameter.

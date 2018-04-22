@@ -24,6 +24,9 @@ As you can see, both methods are extremely simple.
 
 # Using TaffyScript
 
+## Type Casts
+_Before we really get started, there is one important thing to note. All variables, arguments, and return values in TS are of the type TsObject. This type has an implicit conversion FROM any of the basic .net types. However, in order to get a basic type from it, you must use an explicit cast, or one of the many methods builtin to that class to retrieve a variable._
+
 On the other hand, there are a number of hoops to jump through in order to actually use the TS code. Here are some short examples showing you how to use various language constructs:
 
 ## Wrapping a TsInstance
@@ -48,18 +51,18 @@ namespace TaffyScript.Example
 
         public string Name 
         {
-            get { return _source["name"].GetString(); }
-            set { _source["name"] = (TsObject)value; }
+            get { return (string)_source["name"]; }
+            set { _source["name"] = value; }
         }
 
         public Person() 
         {
-            _source = TsInstance.InstanceCreate("obj_person").GetInstance();
+            _source = new TsInstance("obj_person");
         }
 
         public Person(string name) 
         {
-            _source = TsInstance.InstanceCreate("obj_person").GetInstance();
+            _source = new TsInstance("obj_person");
             Name = name;
         }
     }
@@ -69,7 +72,7 @@ namespace TaffyScript.Example
 As you can see, while it is still relatively easy, there is a decent amount of boilerplate code. Of course that's only to keep tidy api's with objects stored in C#. This won't be necessary for every object. But it for the long term objects, it's recommended,
 
 ## Calling a Script
-Getting a script is a lot easier, but calling it can still be a bit annoying, because you have to create an array of TsObjects to call any script. However, if the script uses no arguments, you can pass in null as the value.
+Calling a global script is a lot easier. These are wrapped in the TsDelegate class which handles some of the internals related to calling the script properly. If you want to simulate an instance calling the script, you can pass a TsInstance as the first value to the invoke method. Otherwise, you can pass any number of arguments to the script.
 
 TaffyScript:
 ```cs
@@ -90,14 +93,14 @@ C#:
 ```cs
 public void Trace(params TsObject[] args) 
 {
-    TsInstance.Scripts["trace"](args);
+    TsInstance.GlobalScripts["trace"].Invoke(args);
 }
 
 //OR
 
 public void Trace(string arg1, int arg2, bool arg3) 
 {
-    TsInstance.Scripts["trace"](new[] { (TsObject)arg1, (TsObject)arg2, (TsObject)arg3 });
+    TsInstance.GlobalScripts["trace"].Invoke(arg1, arg2, arg3);
 }
 ```
 
@@ -106,7 +109,7 @@ Because an event requires an object, much of the boilerplate is the same. Here I
 
 TaffyScript:
 ```cs
-object greeting {
+object obj_greeting {
     event create {
         phrase = "Hello";
     }
@@ -121,10 +124,18 @@ C#:
 ```cs
 public void Greet() 
 {
-    var inst = TsInstance.InstanceCreate("greeting").GetInstance();
-    if(TsInstance.TryGetEvent("greeting", "speak", out var speak))
-    {
-        speak(inst);
-    }
+    var inst = new TsInstance("greeting");
+    inst.GetDelegate("speak").Invoke();
+}
+```
+
+If you're not sure if the object has the desired event, you can use the TryGetDelegate function as well.
+
+Alternatively, if you don't have an instance, or you want to get an event from another type, you can use the static method instead. However, it is expected that you supply an instance when calling the method:
+
+C#:
+```cs
+public void Greet(TsInstance inst) {
+    TsInstance.GetDelegate("greeting", "speak").Invoke(inst);
 }
 ```

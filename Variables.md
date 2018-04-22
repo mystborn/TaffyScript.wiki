@@ -36,7 +36,7 @@ These variables can only be accessed by the object instance.
 
 ## Global
 
-In Gamemaker, you can access global variables by prefixing the variable name with `global.`. For example:
+In TaffyScript, you can access global variables by prefixing the variable name with `global.`. For example:
 
 ```cs
 global.name = "Chris";

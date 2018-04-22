@@ -13,7 +13,28 @@ I tend to follow a Gamemaker like convention for naming scripts by prefixing the
 
 ## Arguments
 
-To access the arguments passed into a script, there are two methods. You can write `argument` followed by a number with no space in between them (i.e. argument0, argument10, etc). Alternatively you can access the arguments like an array like so: `argument[0]`. This allows you to use a variable to access an argument, which can be useful when looping through all of the arguments.
+If you want your script to have arguments, you can add them to the script signature like so:
+```cs
+script scr_example(arg1, arg2) {
+    show_debug_message(arg1);
+}
+```
+
+Script arguments can aslo have a default argument. Any number of parameters can have a default, but they must come at the END of the script.
+```cs
+script scr_example(arg1, arg2 = "moo") {
+    show_debug_message(arg2);
+}
+```
+
+While the above methods of accessing arguments is nice, sometimes it is not sufficent. You can access the argument array directly, either by writing argument followed by a number, or by using traditional array syntax:
+```cs
+script scr_example {
+    show_debug_message(argument0);
+    show_debug_message(argument[1]);
+}
+```
+This method is necessary for any script that takes a variable number of arguments.
 
 ## Calling a script
 

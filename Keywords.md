@@ -2,6 +2,7 @@ Declarations:
 * [[namespace|Namespaces]]
 * [[using|Namespaces]]
 * [[object|Objects]]
+* [[new|Objects]]
 * [[event|Objects]]
 * [[script|Scripts]]
 * [[enum|Enums]]
