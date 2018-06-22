@@ -43,7 +43,7 @@ namespace CSharpExample
 using CSharpExample;
 
 script main {
-    show_debug_message(External.First);
+    print(External.First);
 }
 ```
-It will automatically convert the enum value into a proper TS type. This means you can't import functions that take an enum parameter.
+It will automatically convert the enum value into a proper TS type. This means you can't import functions that take an enum parameter, though you might be able to in future versions.

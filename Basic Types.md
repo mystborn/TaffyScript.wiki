@@ -5,7 +5,9 @@ In TaffyScript, there are very few built in types. The ones that exist are as fo
 * String
 * 1-Dimensional Array
 * 2-Dimensional Array
+* Instance
 * Delegate
+* Null
 
 ## Numbers
 
@@ -29,17 +31,30 @@ You can also create a 1D array in the following ways:
 * `var arr = array_create(5)`
 * `var arr = [0, 1, 2, 3];`
 
+An array can only have two dimensions. This may change in future versions.
 
 ## Bools
 
-There is no built-in value for true and false, but there are keywords for it. The keyword true is equal to 1 and the keyword false is equal to 0. However, any numeric value that is greater than .5 evaluates to true, and vice versa for false. This seems like a strange method, and that's because it is. This just happens to be the method Gamemaker uses to determine truthiness, and so that's what TaffyScript uses as well, in an effort to not break backwords-compatability.
+There is no built-in value for true and false, but there are keywords for it. The keyword true is equal to 1 and the keyword false is equal to 0. However, any numeric value that is greater than 0 evaluates to true, and vice versa for false.
+
+## Null
+
+A null value represents the lack of a value. Pretty similar to null in c#. 
+
+## Instance
+
+A value with the type of instance is an instance of an object. You can create an instance using the `new` keyword like so:
+
+```cs
+var inst = new type_name();
+```
 
 ## Delegates
 
 A delegate is a script-like object. It can be called like a script, passed as a script argument, and be returned from scripts. To create a delegate, assign a variable to a script name:
 ```cs
 script test {
-    show_debug_message("hello");
+    print("hello");
 }
 script main {
     var delegate = test;
@@ -50,8 +65,8 @@ script main {
 You can create a delegate from an instance script as well:
 ```cs
 object obj_test {
-    test {
-        show_debug_message("hello");
+    script test {
+        print("hello");
     }
 }
 
@@ -59,9 +74,13 @@ script main {
     var obj = new obj_test();
     var delegate = obj.test;
     delegate();
-    obj.destroy();
 }
 ```
-Be careful when doing this. If the instance that the script was obtained from is destroyed, the program will throw an exception.
 
-Currently there is no method for creating anonymous functions, but a solution is being worked on.
+You can also create delegates from lambdas:
+```cs
+script main {
+    var delegate = script { print("hello"); }
+    delegate();
+}
+```

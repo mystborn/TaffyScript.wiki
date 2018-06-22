@@ -51,7 +51,7 @@ This loop is obviously a bit more complicated. First, the `init` segment is exec
 
 ```cs
 for(var i = 0; i < 10; i++) {
-    show_debug_message(i);
+    print(i);
 }
 ```
 
@@ -64,19 +64,9 @@ for(var i = 0; i < 10; i++) {
     if(i % 2 == 1) {
         continue;
     }
-    show_debug_message(i);
+    print(i);
 }
 ```
 
 ## Break
 If the code hits a break statement in any loop, it will stop all execution of the current loop.
-
-# Special Loop
-
-## With
-The with statement is special in TaffyScript. If used on an instance id, it will give access to all of that instances variables to the current scope. However, if used with an object name, it will loop through all objects of that type and give access to the instance variables of each to the loop. The syntax is the same either way:
-```cs
-with(instance_or_object) {
-    //body goes here
-}
-```

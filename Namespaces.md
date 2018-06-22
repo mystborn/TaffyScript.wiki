@@ -7,13 +7,18 @@ To define a namespace, write `namespace` follwed by the name of the namespace (t
 ```cs
 namespace Example {
     script scr_namespace {
-        show_debug_message("Called from a namespace");
+        print("Called from a namespace");
     }
 
     object obj_namespace {
-        event create {
-            show_debug_message("Created from a namespace");
+        script create {
+            print("Created from a namespace");
         }
+    }
+
+    //You can also have nested namespaces
+    namespace Inner {
+        //To access an element from here, it's path would be Example.Inner.element_name
     }
 }
 ```

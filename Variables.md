@@ -26,13 +26,28 @@ A local variable can only be accessed within the current scope. After the scope 
 When declaring instance variables, you must assign a value to the variable. Each declaration must be a seperate statement, and therefore can be seperated by semicolons or any amount of whitespace.
 
 ```cs
-event create {
-    name = "Chris";
-    age = 20;
+object obj_example {
+    script create {
+        name = "Chris";
+        age = 20;
+    }
 }
 ```
 
 These variables can only be accessed by the object instance.
+
+Alternatively, you can also explicitly reference the instance.
+
+```cs
+object obj_example {
+    script create {
+        self.name = "Chris";
+        self.age = 20;
+    }
+}
+```
+
+That syntax is useful if an argument corresponds with a variable name.
 
 ## Global
 
@@ -40,7 +55,7 @@ In TaffyScript, you can access global variables by prefixing the variable name w
 
 ```cs
 global.name = "Chris";
-show_debug_message(global.name);
+print(global.name);
 ```
 
 These variables can be accessed from anywhere.

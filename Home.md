@@ -21,4 +21,12 @@ Here is a recommended reading order of the wiki pages:
 * [[Using the Compiler|Using the Compiler]]
 * [[Integrating With C#|Integrating With C#]]
 
-If you have any questions, the best place to ask me is on Discord (@mystborn#0264) where I'm almost always online. Alternatively, you can email, but I don't check it as often as I should: ckramer017@gmail.com.
+You can also find documentation regarding the Base Class Library on the following pages:
+* [[Base Class Library|Base Class Library]]
+* [[ds_list|List]]
+* [[ds_map|Map]]
+* [[ds_grid|Grid]]
+
+_This wiki is for version 1.9.1 of TaffyScript. TaffyScript is not guarunteed to be backwords compatible, so be aware that this information may not be 100% correct for future versions._
+
+If you have any questions, the best place to ask me is on Discord (@mystborn#0264) where I'm almost always online. Alternatively, you can send me an email, but I don't check it as often as I should: ckramer017@gmail.com.

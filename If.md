@@ -18,10 +18,10 @@ else
     zero = false;
 
 if(name == "Chris") {
-    show_debug_message("Hello, Chris");
+    print("Hello, Chris");
 } else if(name == "Bob") {
-    show_debug_message("Hello, Bob");
+    print("Hello, Bob");
 } else {
-    show_debug_message("Who are you?");
+    print("Who are you?");
 }
 ```
